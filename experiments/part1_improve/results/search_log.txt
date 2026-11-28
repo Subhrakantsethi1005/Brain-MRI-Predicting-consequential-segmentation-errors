@@ -1,0 +1,54 @@
+scoring 15 candidates by 8x5 stratified CV on risk_dev (n=379, pos=45)...
+  [done] OLD combined logistic (C=1)            54f  dev-CV 0.903 [0.859,0.938]
+  [done] combined GBM tuned                     54f  dev-CV 0.912 [0.872,0.945]
+  [done] WT-all logistic L2 (C=1)               18f  dev-CV 0.915 [0.872,0.948]
+  [done] WT-all logistic L2-CV                  18f  dev-CV 0.920 [0.875,0.954]
+  [done] WT-all logistic L1-CV (sparse)         18f  dev-CV 0.918 [0.869,0.953]
+  [done] WT-all logistic C=0.1                  18f  dev-CV 0.925 [0.884,0.955]
+  [done] WT-all logistic C=0.3                  18f  dev-CV 0.921 [0.878,0.952]
+  [done] WT-all GBM tuned                       18f  dev-CV 0.904 [0.843,0.945]
+  [done] WT unc+disagree L2-CV                   8f  dev-CV 0.906 [0.847,0.947]
+  [done] WT unc+disagree logistic C=0.3          8f  dev-CV 0.919 [0.876,0.954]
+  [done] WT SelectKBest(k=5) logistic           18f  dev-CV 0.919 [0.877,0.953]
+  [done] WT SelectKBest(k=8) logistic           18f  dev-CV 0.920 [0.876,0.952]
+  [done] WT-all L2-CV isotonic-calibrated       18f  dev-CV 0.920 [0.874,0.953]
+  [done] best_single_uncertainty(|corr|)         1f  dev-CV 0.914 [0.866,0.952]  (WT_mean_entropy_roi)
+  [done] best_single(dev-CV)                     1f  dev-CV 0.930 [0.900,0.958]  (WT_sample_dice_min)
+
+================ DEV-CV LEADERBOARD (model selection) ================
+                                            candidate  n_features dev_cv_auroc dev_cv_lo dev_cv_hi
+             best_single(dev-CV) = WT_sample_dice_min           1        0.930     0.900     0.958
+                                WT-all logistic C=0.1          18        0.925     0.884     0.955
+                                WT-all logistic C=0.3          18        0.921     0.878     0.952
+                                WT-all logistic L2-CV          18        0.920     0.875     0.954
+                         WT SelectKBest(k=8) logistic          18        0.920     0.876     0.952
+                     WT-all L2-CV isotonic-calibrated          18        0.920     0.874     0.953
+                       WT unc+disagree logistic C=0.3           8        0.919     0.876     0.954
+                         WT SelectKBest(k=5) logistic          18        0.919     0.877     0.953
+                       WT-all logistic L1-CV (sparse)          18        0.918     0.869     0.953
+                             WT-all logistic L2 (C=1)          18        0.915     0.872     0.948
+best_single_uncertainty(|corr|) = WT_mean_entropy_roi           1        0.914     0.866     0.952
+                                   combined GBM tuned          54        0.912     0.872     0.945
+                                WT unc+disagree L2-CV           8        0.906     0.847     0.947
+                                     WT-all GBM tuned          18        0.904     0.843     0.945
+                          OLD combined logistic (C=1)          54        0.903     0.859     0.938
+
+>>> WINNER by dev-CV AUROC: best_single(dev-CV) = WT_sample_dice_min
+
+================ FROZEN TEST (top-6 dev candidates + refs) ================
+  pre-declared headline winner (top dev-CV): best_single(dev-CV)
+   best_single_uncertainty(|corr|)        devCV 0.914  test 0.838 [0.745,0.916]  retain@90 56%  resid 1.5%
+   WT SelectKBest(k=8) logistic           devCV 0.920  test 0.831 [0.734,0.911]  retain@90 55%  resid 1.5%
+  *best_single(dev-CV)                    devCV 0.930  test 0.825 [0.739,0.897]  retain@90 58%  resid 1.4%
+   WT-all logistic L2-CV                  devCV 0.920  test 0.818 [0.714,0.903]  retain@90 54%  resid 1.5%
+   WT-all logistic C=0.1                  devCV 0.925  test 0.815 [0.709,0.901]  retain@90 54%  resid 1.5%
+   WT-all logistic C=0.3                  devCV 0.921  test 0.812 [0.704,0.899]  retain@90 51%  resid 1.6%
+   WT-all L2-CV isotonic-calibrated       devCV 0.920  test 0.810 [0.704,0.897]  retain@90 49%  resid 1.7%
+   OLD combined logistic (C=1)            devCV 0.903  test 0.743 [0.616,0.855]  retain@90 22%  resid 3.8%
+
+  winner - best_single_uncertainty: -0.012 [-0.045,+0.020] p=0.458
+  winner - OLD combined (0.743):    +0.083 [-0.019,+0.198] p=0.119
+
+saved: /home/user/Brain-MRI-Predicting-consequential-segmentation-errors/experiments/part1_improve/results/leaderboard_dev.csv
+       /home/user/Brain-MRI-Predicting-consequential-segmentation-errors/experiments/part1_improve/results/frozen_test_result.json
+EXIT 0
