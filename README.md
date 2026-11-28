@@ -38,7 +38,20 @@ The consequence model's AUROC difference versus overlap-QC was **-0.043**, CI **
 
 The uncertainty baseline retained 137/245 cases (~56%) with 2/137 residual consequential errors (~1.5%) at the reported 90%-sensitivity point. **The evaluator chose that point using test labels; it is retrospective performance, not a frozen deployment threshold.**
 
-Sources: [case features](results/brats2023/case_features.csv), [training log](results/brats2023/training_history.json), [comparison JSON](results/brats2023/optionB/flag_WT.json).
+**Follow-up — does a better-built consequence model help?** The 0.743 consequence model above was over-parameterised: 54 features spanning all three tumour regions against only ~45 positive development cases, which overfits (development AUROC 0.88 collapsing to test 0.743). Restricting it to whole-tumour features and regularising it recovers test AUROC to **~0.82–0.83** and automates ~55% of scans at 90% sensitivity with ~1.5% residual error, matching the simple flag's triage. It still does **not** beat the single best uncertainty feature (0.838; paired difference **−0.012**, 95% CI [−0.045, 0.020], p=**0.46**). The conclusion is unchanged and now rests on a clean null rather than a broken model: a simple reference-free uncertainty signal is already near-optimal here. Full search: [`experiments/part1_improve/`](experiments/part1_improve/).
+
+**Secondary endpoints (pre-registered).** The same reference-free features flag different error definitions with very different ease. Whole-tumour ≥25% & ≥1 mL remains the frozen **primary**; the rest are pre-registered secondaries reported in full (AUROC of the best single uncertainty feature on risk_test).
+
+| Endpoint (region) | Positives / 245 | Test AUROC |
+|---|---:|---:|
+| WT ≥25% & ≥1 mL (**primary**) | 23 | 0.84 |
+| WT ≥40% (severe) | 8 | 0.91 |
+| WT Dice < 0.80 | 20 | 0.93 |
+| TC ≥25% & ≥1 mL (tumour core) | 26 | 0.94 |
+
+The flag is strongest for severe, low-overlap and tumour-core errors and weakest for borderline whole-tumour changes (WT ≥10%, 80 positives, AUROC 0.77). This characterises *where* reference-free flagging is reliable; it does **not** change the frozen primary endpoint. Source: [endpoint sweep](experiments/part1_improve/results/endpoint_sweep.csv).
+
+Sources: [case features](results/brats2023/case_features.csv), [training log](results/brats2023/training_history.json), [comparison JSON](results/brats2023/optionB/flag_WT.json), [model-improvement experiment](experiments/part1_improve/SUMMARY.md).
 
 ### LUMIERE: tool agreement identifies a more accurate subset
 
