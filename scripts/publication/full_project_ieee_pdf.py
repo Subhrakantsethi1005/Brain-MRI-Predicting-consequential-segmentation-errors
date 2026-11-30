@@ -102,10 +102,9 @@ def datatable(header, rows, colw):
 header = []
 header.append(P("Reference-Free Reliability of Automated Glioma Volumetry: From Single-Scan "
                 "Consequence Errors to Longitudinal RANO Decisions", title))
-header.append(P("Subhrakant Sethi&nbsp;&nbsp;&nbsp; Ayush Singh&nbsp;&nbsp;&nbsp; "
-               "Abhayaditya Sogi&nbsp;&nbsp;&nbsp; Pratyaksh Singh", authors))
+header.append(P("Subhrakant Sethi (7024000033)&nbsp;&nbsp;&nbsp; Ayush Singh (7024000024)&nbsp;&nbsp;&nbsp; "
+               "Abhayaditya Sogi (7024000028)&nbsp;&nbsp;&nbsp; Pratyaksh Singh (7024000058)", authors))
 header.append(P("Department of Biotechnology, Thapar Institute of Engineering and Technology, Patiala, India", affil))
-header.append(P("{ssethi_btech24, asingh3_btech24}@thapar.edu", affil))
 
 header.append(P("<b><i>Abstract</i></b>&mdash; Automated segmentation is increasingly used to measure glioma volume, and "
     "it is the volume &mdash; and its change between scans &mdash; that drives RANO treatment decisions, not voxel "
