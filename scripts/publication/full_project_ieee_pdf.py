@@ -31,15 +31,9 @@ GAP = 18
 usable_w = PW - 2 * M
 colW = (usable_w - GAP) / 2
 top_y = PH - M
-H1 = 3.9 * inch                       # full-width header block height
-col_top = top_y - H1
-
-f_head = Frame(M, col_top, usable_w, H1, id="head", leftPadding=0, rightPadding=0,
-               topPadding=0, bottomPadding=0)
-f_l1 = Frame(M, M, colW, col_top - M, id="l1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-f_r1 = Frame(M + colW + GAP, M, colW, col_top - M, id="r1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-f_l = Frame(M, M, colW, top_y - M, id="l", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
-f_r = Frame(M + colW + GAP, M, colW, top_y - M, id="r", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+# NB: the full-width header height (H1) is computed from the actual header
+# flowables further down, so the two first-page columns always start just
+# below the header and fill evenly (no empty left column).
 
 # ---------------------------------------------------------------- styles
 title = ParagraphStyle("title", fontName="Times-Bold", fontSize=17, leading=20,
@@ -104,16 +98,16 @@ def datatable(header, rows, colw):
     return t
 
 
-# ---------------------------------------------------------------- content
-story = []
-story.append(P("Reference-Free Reliability of Automated Glioma Volumetry: From Single-Scan "
+# ---------------------------------------------------------------- header (full width)
+header = []
+header.append(P("Reference-Free Reliability of Automated Glioma Volumetry: From Single-Scan "
                 "Consequence Errors to Longitudinal RANO Decisions", title))
-story.append(P("Subhrakant Sethi&nbsp;&nbsp;&nbsp; Ayush Singh&nbsp;&nbsp;&nbsp; "
+header.append(P("Subhrakant Sethi&nbsp;&nbsp;&nbsp; Ayush Singh&nbsp;&nbsp;&nbsp; "
                "Abhayaditya Sogi&nbsp;&nbsp;&nbsp; Pratyaksh Singh", authors))
-story.append(P("Department of Biotechnology, Thapar Institute of Engineering and Technology, Patiala, India", affil))
-story.append(P("{ssethi_btech24, asingh3_btech24}@thapar.edu", affil))
+header.append(P("Department of Biotechnology, Thapar Institute of Engineering and Technology, Patiala, India", affil))
+header.append(P("{ssethi_btech24, asingh3_btech24}@thapar.edu", affil))
 
-story.append(P("<b><i>Abstract</i></b>&mdash; Automated segmentation is increasingly used to measure glioma volume, and "
+header.append(P("<b><i>Abstract</i></b>&mdash; Automated segmentation is increasingly used to measure glioma volume, and "
     "it is the volume &mdash; and its change between scans &mdash; that drives RANO treatment decisions, not voxel "
     "overlap. We study, reference-free (no ground truth, as required at deployment), whether automated glioma "
     "volumetry can be trusted, across two complementary settings. <b>Part&nbsp;1 (single scan, BraTS&nbsp;2023, "
@@ -133,11 +127,29 @@ story.append(P("<b><i>Abstract</i></b>&mdash; Automated segmentation is increasi
     "progressions. The unifying message: a lightweight reference-free agreement/uncertainty check is already "
     "near-optimal for flagging unreliable glioma volume measurements; dedicated consequence models are not needed, "
     "and the longitudinal failure is invisible to single-scan quality control.", abstract))
-story.append(P("<b><i>Index Terms</i></b>&mdash; <i>brain tumour MRI, segmentation reliability, volumetric error, "
+header.append(P("<b><i>Index Terms</i></b>&mdash; <i>brain tumour MRI, segmentation reliability, volumetric error, "
                "RANO, longitudinal analysis, uncertainty, conformal prediction, quality control.</i>", idxterms))
 
+# --- size the full-width header block to exactly fit its content, then frames ---
+_hh = 0.0
+for _f in header:
+    _hh += _f.getSpaceBefore()
+    _, _fh = _f.wrap(usable_w, PH)
+    _hh += _fh + _f.getSpaceAfter()
+H1 = _hh + 10                          # small pad below the header
+col_top = top_y - H1
+
+f_head = Frame(M, col_top, usable_w, H1, id="head", leftPadding=0, rightPadding=0,
+               topPadding=0, bottomPadding=0)
+f_l1 = Frame(M, M, colW, col_top - M, id="l1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+f_r1 = Frame(M + colW + GAP, M, colW, col_top - M, id="r1", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+f_l = Frame(M, M, colW, top_y - M, id="l", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+f_r = Frame(M + colW + GAP, M, colW, top_y - M, id="r", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+
+# body flows from the left first-page column into the right, then onto later pages
+story = list(header)
 story.append(NextPageTemplate("later"))
-story.append(FrameBreak())
+story.append(FrameBreak())            # jump from the full-width header to the left column
 
 # I. Introduction
 story.append(section("Introduction"))
